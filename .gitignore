@@ -42,9 +42,10 @@ lerna-debug.log*
 .env.production.local
 .env.local
 
-# temp directory
+# local/temp files & directories
 .temp
 .tmp
+*.local*
 
 # Runtime data
 pids
