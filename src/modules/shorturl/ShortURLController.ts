@@ -3,12 +3,16 @@ import {
   Get,
   Post,
   Body,
-  Patch,
-  Param,
-  Delete,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 
-import { CreateShortURLDto, UpdateShortURLDto } from './dto';
+import { type CreateShortURLDto, CreateShortURLSchema } from './dto';
+import { ShortURL } from './entities';
+
+import { ZodValidationPipe } from '@shared/pipes';
+import { SuccessMessage } from '@shared/decorators';
+
 import { ShortURLService } from './ShortURLService';
 
 @Controller('shorturls')
@@ -16,30 +20,17 @@ export class ShortURLController {
   constructor(private readonly shorturlService: ShortURLService) {}
 
   @Post()
-  create(@Body() createShorturlDto: CreateShortURLDto) {
+  @HttpCode(HttpStatus.CREATED)
+  @SuccessMessage('URL shortened successfully!')
+  create(
+    @Body(new ZodValidationPipe(CreateShortURLSchema))
+    createShorturlDto: CreateShortURLDto,
+  ): Promise<ShortURL> {
     return this.shorturlService.create(createShorturlDto);
   }
 
   @Get()
   findAll() {
     return this.shorturlService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.shorturlService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(
-    @Param('id') id: string,
-    @Body() updateShorturlDto: UpdateShortURLDto,
-  ) {
-    return this.shorturlService.update(+id, updateShorturlDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.shorturlService.remove(+id);
   }
 }

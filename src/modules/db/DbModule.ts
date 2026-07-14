@@ -15,7 +15,7 @@ import { DbConfig } from './DbConfig';
       useFactory: (dbConfig: ConfigType<typeof DbConfig>) => ({
         type: 'postgres',
         url: dbConfig.url,
-        entities: [],
+        autoLoadEntities: true,
         synchronize: process.env.NODE_ENV !== 'production',
       }),
     }),
