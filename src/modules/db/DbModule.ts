@@ -3,7 +3,6 @@ import { ConfigModule, ConfigType } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { DbConfig } from './DbConfig';
-import { Message } from '@modules/message/entities';
 
 @Module({
   imports: [
@@ -16,7 +15,7 @@ import { Message } from '@modules/message/entities';
       useFactory: (dbConfig: ConfigType<typeof DbConfig>) => ({
         type: 'postgres',
         url: dbConfig.url,
-        entities: [Message],
+        entities: [],
         synchronize: process.env.NODE_ENV !== 'production',
       }),
     }),
