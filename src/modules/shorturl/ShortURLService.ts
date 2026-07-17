@@ -26,4 +26,8 @@ export class ShortURLService {
 
     return shortURL;
   }
+
+  findAll(): Promise<ShortURL[]> {
+    return this.shortURLRepo.find();
+  }
 }

@@ -1,4 +1,11 @@
-import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  HttpCode,
+  HttpStatus,
+  Get,
+} from '@nestjs/common';
 
 import { ShortURLService } from './ShortURLService';
 
@@ -20,5 +27,11 @@ export class ShortURLController {
     createShorturlDto: CreateShortURLDto,
   ): Promise<ShortURL> {
     return this.shorturlService.create(createShorturlDto);
+  }
+
+  @Get()
+  @HttpCode(HttpStatus.OK)
+  findAll(): Promise<ShortURL[]> {
+    return this.shorturlService.findAll();
   }
 }
