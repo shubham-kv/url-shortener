@@ -5,11 +5,14 @@ import {
   HttpCode,
   HttpStatus,
   Get,
+  Param,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 
 import { ShortURLService } from './ShortURLService';
 
 import { ZodValidationPipe } from '@shared/pipes';
+import { ShortURLFromIdPipe } from './pipes';
 import { SuccessMessage } from '@shared/decorators';
 
 import { type CreateShortURLDto, CreateShortURLSchema } from './dto';
@@ -33,5 +36,13 @@ export class ShortURLController {
   @HttpCode(HttpStatus.OK)
   findAll(): Promise<ShortURL[]> {
     return this.shorturlService.findAll();
+  }
+
+  @Get(':id')
+  findOne(
+    @Param('id', new ParseUUIDPipe({ version: '4' }), ShortURLFromIdPipe)
+    shortURL: ShortURL,
+  ): ShortURL {
+    return shortURL;
   }
 }
