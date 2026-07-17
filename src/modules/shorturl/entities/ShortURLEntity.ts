@@ -8,8 +8,8 @@ import {
 
 @Entity({ name: 'shorturls' })
 export class ShortURL {
-  @PrimaryGeneratedColumn()
-  id: number;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
   @Column()
   originalUrl: string;
