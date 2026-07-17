@@ -1,19 +1,12 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
 
-import { type CreateShortURLDto, CreateShortURLSchema } from './dto';
-import { ShortURL } from './entities';
+import { ShortURLService } from './ShortURLService';
 
 import { ZodValidationPipe } from '@shared/pipes';
 import { SuccessMessage } from '@shared/decorators';
 
-import { ShortURLService } from './ShortURLService';
+import { type CreateShortURLDto, CreateShortURLSchema } from './dto';
+import { ShortURL } from './entities';
 
 @Controller('shorturls')
 export class ShortURLController {
@@ -27,10 +20,5 @@ export class ShortURLController {
     createShorturlDto: CreateShortURLDto,
   ): Promise<ShortURL> {
     return this.shorturlService.create(createShorturlDto);
-  }
-
-  @Get()
-  findAll() {
-    return this.shorturlService.findAll();
   }
 }
