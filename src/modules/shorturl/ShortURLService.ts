@@ -1,4 +1,3 @@
-import { createHash } from 'crypto';
 import { Repository } from 'typeorm';
 
 import { Injectable, Logger } from '@nestjs/common';
@@ -6,7 +5,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 
 import { CreateShortURLDto } from './dto';
 import { ShortURL } from './entities';
-import base62 from 'base62';
+
+import { TokenService } from '@modules/token';
 
 @Injectable()
 export class ShortURLService {
@@ -15,20 +15,15 @@ export class ShortURLService {
   constructor(
     @InjectRepository(ShortURL)
     private readonly shortURLRepo: Repository<ShortURL>,
+    private readonly tokenService: TokenService,
   ) {}
-
-  shorten(text: string) {
-    const hash = createHash('sha1').update(text).digest('hex');
-    const number = Number('0x' + hash);
-    return base62.encode(number);
-  }
 
   async create(createShorturlDto: CreateShortURLDto): Promise<ShortURL> {
     const { originalUrl } = createShorturlDto;
 
     const shortURL = new ShortURL();
     shortURL.originalUrl = originalUrl;
-    shortURL.shortCode = this.shorten(originalUrl);
+    shortURL.shortCode = this.tokenService.generateBase64Token(6);
     await this.shortURLRepo.save(shortURL);
 
     this.logger.log(shortURL);
