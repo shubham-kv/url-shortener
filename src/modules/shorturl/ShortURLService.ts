@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm';
+import { DeleteResult, FindOptionsWhere, Repository } from 'typeorm';
 
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -29,5 +29,15 @@ export class ShortURLService {
 
   findAll(): Promise<ShortURL[]> {
     return this.shortURLRepo.find();
+  }
+
+  async delete(
+    where: FindOptionsWhere<ShortURL>,
+  ): Promise<Pick<DeleteResult, 'affected'>> {
+    const { affected } = await this.shortURLRepo.delete(where);
+
+    return {
+      affected,
+    };
   }
 }

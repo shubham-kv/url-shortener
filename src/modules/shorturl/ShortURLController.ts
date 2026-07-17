@@ -1,3 +1,5 @@
+import { DeleteResult } from 'typeorm';
+
 import {
   Controller,
   Post,
@@ -7,6 +9,7 @@ import {
   Get,
   Param,
   ParseUUIDPipe,
+  Delete,
 } from '@nestjs/common';
 
 import { ShortURLService } from './ShortURLService';
@@ -44,5 +47,13 @@ export class ShortURLController {
     shortURL: ShortURL,
   ): ShortURL {
     return shortURL;
+  }
+
+  @Delete(':id')
+  delete(
+    @Param('id', new ParseUUIDPipe({ version: '4' }), ShortURLFromIdPipe)
+    shortURL: ShortURL,
+  ): Promise<Pick<DeleteResult, 'affected'>> {
+    return this.shorturlService.delete({ id: shortURL.id });
   }
 }
